@@ -1,0 +1,36 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${TAMANKATA_PORT:-8080}:80"
+    environment:
+      TAMANKATA_DSN: "mysql:host=db;port=3306;dbname=belajar_anak;charset=utf8mb4"
+      TAMANKATA_DB_USER: tamankata
+      TAMANKATA_DB_PASSWORD: "${TAMANKATA_DB_PASSWORD:?Isi TAMANKATA_DB_PASSWORD di .env}"
+      TAMANKATA_HTTPS: "${TAMANKATA_HTTPS:-0}"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: belajar_anak
+      MARIADB_USER: tamankata
+      MARIADB_PASSWORD: "${TAMANKATA_DB_PASSWORD:?Isi TAMANKATA_DB_PASSWORD di .env}"
+      MARIADB_ROOT_PASSWORD: "${TAMANKATA_ROOT_PASSWORD:?Isi TAMANKATA_ROOT_PASSWORD di .env}"
+    volumes:
+      - database:/var/lib/mysql
+      - ./docs/erd/01_skema.sql:/docker-entrypoint-initdb.d/01_skema.sql:ro
+      - ./docs/erd/02_data_awal.sql:/docker-entrypoint-initdb.d/02_data_awal.sql:ro
+    healthcheck:
+      test: [ "CMD", "healthcheck.sh", "--connect", "--innodb_initialized" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  database:
