@@ -1,4 +1,5 @@
 <?php
+
 $familyAction = in_array($op, ['editChild', 'resetChildPin'], true);
 if ($familyAction) {
     check($adult, 'Masuk sebagai pendamping.');
@@ -6,8 +7,8 @@ if ($familyAction) {
 } else check($canEdit, 'Masuk sebagai admin terlebih dahulu.');
 if ($op === 'directory') {
     $accounts = sql('SELECT u.id,u.login,0 AS avatar,u.parent,COALESCE(a.disabled,0) AS disabled,
- (SELECT COUNT(*) FROM attempts t WHERE t.child=u.id) AS sessions
- FROM users u LEFT JOIN account_access a ON u.id=a.user_id ORDER BY u.login')->fetchAll();
+    (SELECT COUNT(*) FROM attempts t WHERE t.child=u.id) AS sessions
+    FROM users u LEFT JOIN account_access a ON u.id=a.user_id ORDER BY u.login')->fetchAll();
     send(compact('accounts'));
 }
 $id = (int)($x['id'] ?? 0);
