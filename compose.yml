@@ -1,0 +1,46 @@
+name: tamankata
+services:
+  db:
+    image: mysql:8.4.6
+    environment:
+      MYSQL_DATABASE: tamankata
+      MYSQL_USER: taman
+      MYSQL_PASSWORD: ${DB_PASSWORD:-tamankata-local-demo}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u taman tamankata -e "SELECT 1"',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    command: ["sh", "-ec", "php docker-admin.php && exec apache2-foreground"]
+    ports: ["127.0.0.1:8082:80"]
+    environment:
+      TK_DSN: "mysql:host=db;dbname=tamankata;charset=utf8mb4"
+      TK_USER: taman
+      TK_PASS: ${DB_PASSWORD:-tamankata-local-demo}
+      TK_DEMO_ADMIN: ${TK_DEMO_ADMIN:-1}
+    volumes:
+      - ./public:/var/www/html/public:ro
+      - app_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    ports: ["127.0.0.1:8081:80"]
+    environment:
+      PMA_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  mysql_data:
+  app_storage:

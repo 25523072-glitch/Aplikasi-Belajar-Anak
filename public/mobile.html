@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pratinjau HP · TamanKata</title>
+  <style>
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      height: 100dvh;
+      background: #e3eee6;
+    }
+
+    iframe {
+      width: min(390px, 100vw);
+      height: min(844px, 100dvh);
+      border: 0;
+      background: #fffef9;
+    }
+
+    @media (min-width: 430px) and (min-height: 885px) {
+      iframe {
+        border-radius: 30px;
+        box-shadow:
+          0 0 0 9px #193c36,
+          0 16px 48px #153b3038;
+      }
+    }
+  </style>
+  <iframe src="./#peta" title="TamanKata versi HP"></iframe>
+</html>

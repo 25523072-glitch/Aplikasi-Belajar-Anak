@@ -1,0 +1,440 @@
+@media screen and (max-width: 700px) {
+  body {
+    font-size: 15px;
+  }
+
+  header .wrap {
+    min-height: 54px;
+    padding-block: 5px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .logo .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  header nav a {
+    min-height: 54px;
+    padding: 4px 0;
+    font-size: clamp(11px, 2.9vw, 12px);
+  }
+
+  header nav svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  header::before {
+    content: "";
+    position: fixed;
+    inset: auto 0 0;
+    height: calc(102px + env(safe-area-inset-bottom));
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--cream) 80%);
+    opacity: 0.48;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(transparent, #000 42%);
+    mask-image: linear-gradient(transparent, #000 42%);
+  }
+
+  header nav {
+    padding: 4px;
+    border-radius: 24px;
+    width: min(410px, calc(100% - 36px));
+    --edge: #1c503c30;
+    --lift: #173c302e;
+    box-shadow:
+      inset 0 2px 3px var(--shine),
+      0 0 0 1px var(--edge),
+      0 5px 12px var(--lift),
+      0 -5px 22px var(--lift);
+  }
+
+  [data-dark] header nav {
+    --edge: #bde8da38;
+    --lift: #0006;
+  }
+
+  main {
+    padding-top: 14px;
+    padding-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 20px 0 12px;
+  }
+
+  h3,
+  .lessons a.card h3,
+  .family .card h3 {
+    font-size: 18px;
+    margin: 7px 0 4px;
+  }
+
+  p {
+    margin: 6px 0 10px;
+  }
+
+  .top h1 {
+    font-size: clamp(18px, 5.4vw, 23px);
+  }
+
+  .progress {
+    font-size: 12px;
+  }
+
+  .grid,
+  .family,
+  .actions,
+  .admin-preview,
+  .account-detail,
+  .account-search {
+    gap: 10px;
+  }
+
+  .card,
+  .panel,
+  .family .panel:has(input),
+  .family .card {
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  .panel {
+    margin: 8px auto;
+  }
+
+  .panel h2,
+  .family .panel h2 {
+    font-size: 21px;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .btn .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    padding: 9px 10px;
+    min-height: 44px;
+  }
+
+  #prefs input {
+    min-height: 0;
+  }
+
+  #prefs {
+    padding: 18px;
+    width: min(320px, 92vw);
+  }
+
+  #prefs h2 {
+    font-size: 21px;
+  }
+
+  #prefs label {
+    min-height: 54px;
+  }
+
+  .sign .brand-mark {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+  }
+
+  .login-links,
+  .admin-preview,
+  .history .row,
+  .family-side p,
+  .account-admin {
+    font-size: 14px;
+  }
+
+  .admin-tabs:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 12px 0 20px;
+    border-radius: 17px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--line);
+  }
+
+  .admin-tabs .btn {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 11px 15px;
+    min-height: 46px;
+    gap: 12px;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: left;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+  }
+
+  .admin-tabs .btn + .btn {
+    border-top: 1px solid var(--line);
+  }
+
+  .admin-tabs .btn:after {
+    content: "";
+    margin-left: auto;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+  }
+
+  .admin-tabs .btn[aria-current] {
+    background: #e2f2e9;
+    color: #155440;
+  }
+
+  .admin-tabs .btn[aria-current]:after {
+    width: 6px;
+    height: 11px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .admin-tabs .btn:focus-visible {
+    outline-offset: -4px;
+  }
+
+  [data-dark] .admin-tabs:not(:empty) {
+    background: #1c352e;
+  }
+
+  [data-dark] .admin-tabs .btn[aria-current] {
+    background: #32614e;
+    color: white;
+  }
+
+  .grid:not(.lessons) a.card:has(.art) {
+    padding: 15px 17px;
+  }
+
+  .grid:not(.lessons) a.card .art {
+    width: 48px;
+    height: 48px;
+    right: 14px;
+    top: 10px;
+  }
+
+  .grid:not(.lessons) a.card:has(.art) h3 {
+    margin: 5px 0 13px;
+    padding-right: 50px;
+  }
+
+  .grid > .card > .drawing {
+    width: 48px;
+    height: 48px;
+  }
+
+  .lessons a.card {
+    grid-template-columns: 58px 1fr;
+    padding: 12px;
+    gap: 4px 12px;
+  }
+
+  .lessons strong {
+    width: 58px;
+    height: 58px;
+  }
+
+  .lessons strong :is(.drawing, .art) {
+    width: 46px;
+    height: 46px;
+  }
+
+  .lesson h1,
+  #round h1 {
+    font-size: 22px;
+  }
+
+  .lesson .tile {
+    min-height: 55px;
+    font-size: 18px;
+  }
+
+  #round .big {
+    font-size: 30px;
+    min-height: 65px;
+    margin: 10px auto 16px;
+  }
+
+  #round .big :is(.drawing, .art):only-child {
+    width: 76px;
+  }
+
+  #round .choices .tile {
+    min-height: 64px;
+    font-size: 20px;
+  }
+
+  #round .memory .tile {
+    height: 88px;
+  }
+
+  #round .memory .drawing,
+  #round .choices .drawing {
+    width: min(90%, 54px);
+  }
+
+  #mission {
+    padding: 10px;
+    gap: 7px;
+  }
+
+  #mission .info h2 {
+    font-size: 18px;
+  }
+
+  #mission .medal {
+    width: 46px;
+    height: 48px;
+  }
+
+  .medal :is(.art, .drawing) {
+    width: 38px;
+    height: 38px;
+  }
+
+  html[data-size] #mission .btn {
+    font-size: calc(14px * var(--read, 1));
+    min-height: 44px;
+  }
+
+  html[data-size] .info p {
+    font-size: calc(13px * var(--read, 1));
+  }
+
+  .scroll:not(.compact) .pipi {
+    width: 62px;
+  }
+
+  .scroll:not(.compact) .pin b {
+    width: 49px;
+    height: 49px;
+    font-size: 22px;
+  }
+
+  .scroll:not(.compact) .pin span {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+
+  #games {
+    margin-top: 19px;
+  }
+
+  html[data-size="small"]
+    :is(main p, main label, main .btn, #prefs label, main li) {
+    font-size: 13px;
+  }
+
+  html[data-size="small"] main .tile {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 701px) {
+  .admin-tabs .icon {
+    display: none;
+  }
+}
+
+@media screen {
+  [data-dark] main .admin-tabs .btn.pale {
+    background: #223f37;
+    color: #e2f5eb;
+    box-shadow: 0 2px #132b25;
+    transition: transform 0.15s;
+  }
+
+  [data-dark] main .admin-tabs .btn[aria-current] {
+    background: #347257;
+    color: #fff;
+    box-shadow: 0 2px #153b2d;
+  }
+
+  [data-dark] main .family-stats {
+    background: #122c26;
+    border: 1px solid #486b5b;
+  }
+
+  [data-dark] main .family-stats div {
+    color: #c5dfd4;
+  }
+
+  [data-dark] main .family-stats b {
+    color: #fff1bf;
+  }
+
+  [data-dark] main .bars :is(b, em) {
+    color: #edf8f0;
+  }
+
+  [data-dark] main .person-row small {
+    color: #c7e2d8;
+  }
+
+  [data-dark] main :is(input, textarea, select) {
+    border-color: #648d7c;
+  }
+
+  [data-dark] main .password-guide li.met:before {
+    background: #97dfb7;
+    color: #123729;
+  }
+
+  [data-dark]
+    main
+    :is(a, button, summary, input, textarea, select):focus-visible {
+    outline: 3px solid #ffc868;
+    outline-offset: 2px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  [data-dark] main .admin-tabs .btn:is(.pale, [aria-current]) {
+    box-shadow: none;
+  }
+}
+
+@media screen {
+  [data-dark] main .bars b {
+    background: #1c352e;
+    color: #f5fff8;
+    border-radius: 5px;
+    padding-inline: 3px;
+  }
+
+  [data-dark] main .bars button[aria-pressed="true"] b {
+    color: #ffda86;
+  }
+}
