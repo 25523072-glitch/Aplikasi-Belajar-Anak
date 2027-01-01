@@ -46,13 +46,13 @@ services:
       db:
         condition: service_healthy
 
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: tamankata-tunnel
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run --token eyJhIjoiOGYxMTEzNDg5MGJjNWE0Yzk5ZTk3NzUxZWJjNzAwMDIiLCJ0IjoiNzk4MmQ4OWMtYzhkYS00OTE0LTliMWQtYmVlZjBjMmVlOWJjIiwicyI6Ik0ySXdaR05tTUdJdFlqQTNPUzAwWWprekxXRmtaR1l0WVRsbVlUQmxaR0l4TXpReCJ9
-    depends_on:
-      - web
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: tamankata-tunnel
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run --token eyJhIjoiOGYxMTEzNDg5MGJjNWE0Yzk5ZTk3NzUxZWJjNzAwMDIiLCJ0IjoiNzk4MmQ4OWMtYzhkYS00OTE0LTliMWQtYmVlZjBjMmVlOWJjIiwicyI6Ik0ySXdaR05tTUdJdFlqQTNPUzAwWWprekxXRmtaR1l0WVRsbVlUQmxaR0l4TXpReCJ9
+  #   depends_on:
+  #     - web
 
 volumes:
   mysql_data:
